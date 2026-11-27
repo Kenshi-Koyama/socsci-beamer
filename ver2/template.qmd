@@ -24,7 +24,7 @@ date-format: "YYYY.M.D"       # 表紙の日付の形。研究フォルダの _q
 # 詳しくは docs/recipes.md の 12.
 #   knitr::opts_chunk$set(dev = "cairo_pdf", fig.width = 5.4, fig.height = 1.9, out.width = "100%")
 format:
-  koyama2-beamer: default
+  socsci2-beamer: default
 ---
 
 # イントロダクション

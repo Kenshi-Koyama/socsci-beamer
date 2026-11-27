@@ -1,7 +1,7 @@
-# koyama-beamer：Quarto で作る日本語 Beamer スライド
+# socsci-beamer（Beamer for Social Science）：Quarto で作る日本語 Beamer スライド
 
 Markdown（Quarto）で書いて、Beamer の PDF スライドを出すテンプレートです。
-経済学などの研究発表向けに、色の役割・表・数式・図のルールを決めてあります。
+社会科学（経済学など）の研究発表向けに、色の役割・表・数式・図のルールを決めてあります。
 
 - デザインの違う **2つの版（v1 / v2）** があります。まず下の「どちらを使うか」で選んでください
 - どちらも日本語は Noto Sans JP（欧文は Noto Sans）、文献は biblatex（APA）+ biber、lualatex で PDF にします
@@ -18,13 +18,13 @@ VS Code などで Claude Code を使っているなら、このリポジトリ�
 テンプレートもプラグインと一緒に入るので、clone は要りません。
 
 ```text
-/plugin marketplace add Kenshi-Koyama/koyama-beamer
-/plugin install koyama-beamer@koyama-beamer
+/plugin marketplace add Kenshi-Koyama/socsci-beamer
+/plugin install socsci-beamer@socsci-beamer
 ```
 
-- 使うとき：研究フォルダを開いて「〇〇学会の発表スライドを作りたい」のように頼む。`/koyama-beamer:slides` で呼び出してもよい
+- 使うとき：研究フォルダを開いて「〇〇学会の発表スライドを作りたい」のように頼む。`/socsci-beamer:slides` で呼び出してもよい
 - 前提：Git・Quarto・TinyTeX・Noto Sans JP（[getting-started の 2.](docs/getting-started.md)）。GitHub のアカウントやログインは要らない
-- 更新：`/plugin marketplace update koyama-beamer`。`/plugin` の **Marketplaces** で **Enable auto-update** にすると自動で届く
+- 更新：`/plugin marketplace update socsci-beamer`。`/plugin` の **Marketplaces** で **Enable auto-update** にすると自動で届く
 
 ---
 
@@ -57,23 +57,23 @@ VS Code などで Claude Code を使っているなら、このリポジトリ�
 ## 使い方の早見（2回目以降）
 
 環境（Git・Quarto・TinyTeX・Noto Sans JP）が済んでいる前提です。
-パスの最後の `/ver1`・`/ver2` で版を選びます。clone していなければ、パスの代わりに `Kenshi-Koyama/koyama-beamer/ver2` と書けば GitHub から直接入ります。
+パスの最後の `/ver1`・`/ver2` で版を選びます。clone していなければ、パスの代わりに `Kenshi-Koyama/socsci-beamer/ver2` と書けば GitHub から直接入ります。
 
 ```bash
 # 新しいスライドを作る（研究のフォルダの中で）
 mkdir -p report/slide && cd report/slide
-quarto use template <koyama-beamer のパス>/ver2 --no-prompt   # v1 なら /ver1
+quarto use template <socsci-beamer のパス>/ver2 --no-prompt   # v1 なら /ver1
 quarto render slide.qmd
 
 # テンプレートの更新を受け取る
-cd <koyama-beamer のパス> && git pull
+cd <socsci-beamer のパス> && git pull
 ```
 
 - できるもの：`slide.qmd`（本体。ここを書き換える）、`ref.bib`（文献）、
-  `_extensions/koyama2/`（v1 は `_extensions/koyama/`。テンプレート本体。書き換えない）
-- 既にある `.qmd` にテンプレートだけ入れるときは、その `.qmd` のフォルダで `quarto add <koyama-beamer のパス>/ver2` を打ち、
-  YAML を `format: koyama2-beamer: default`（v1 は `/ver1` と `koyama-beamer`）にする
-- clone せずに `quarto use template Kenshi-Koyama/koyama-beamer/ver2` でも使える（テンプレート本体は `_extensions/Kenshi-Koyama/koyama2/` に入る）
+  `_extensions/socsci2/`（v1 は `_extensions/socsci/`。テンプレート本体。書き換えない）
+- 既にある `.qmd` にテンプレートだけ入れるときは、その `.qmd` のフォルダで `quarto add <socsci-beamer のパス>/ver2` を打ち、
+  YAML を `format: socsci2-beamer: default`（v1 は `/ver1` と `socsci-beamer`）にする
+- clone せずに `quarto use template Kenshi-Koyama/socsci-beamer/ver2` でも使える（テンプレート本体は `_extensions/Kenshi-Koyama/socsci2/` に入る）
 
 ### YAML のオプション（両方の版で共通）
 
@@ -95,11 +95,11 @@ v2 だけのもの（表紙）：`event:`（学会名）、`venue:`（会場）�
 ## フォルダの構成
 
 ```text
-koyama-beamer/
+socsci-beamer/
 ├── README.md              ← このページ（どちらを使うか）
 ├── CHANGELOG.md           ← 変更履歴（v1・v2 共通。更新を取り込む前に読む）
 ├── .claude-plugin/        ← Claude Code のプラグインとマーケットプレイスの定義
-├── skills/slides/         ← Claude Code のスキル（/koyama-beamer:slides）。手順だけを書き、ルールは各版の docs を読む
+├── skills/slides/         ← Claude Code のスキル（/socsci-beamer:slides）。手順だけを書き、ルールは各版の docs を読む
 ├── docs/                  ← 両方の版で共通の文書
 │   ├── getting-started.md ←   はじめて使う人へ：インストールから最初のスライドまで、困ったとき
 │   ├── workflow.md        ←   作る順番（6段階）、カラーパレットの決め方、文言・図表の作り方
@@ -108,11 +108,11 @@ koyama-beamer/
 │   ├── template.qmd       ←   見本（新しいスライドの元になる）
 │   ├── template_ver1.pdf  ←   見本の PDF
 │   ├── ref.bib            ←   文献の見本
-│   ├── _extensions/koyama/←   テンプレート本体（format: koyama-beamer）
+│   ├── _extensions/socsci/←   テンプレート本体（format: socsci-beamer）
 │   └── docs/              ←   SlideRules.md（デザインのルール）・recipes.md（応用）
 └── ver2/                  ← 16:9 の版（quarto use template <パス>/ver2）
     ├── template.qmd / template_ver2.pdf / ref.bib
-    ├── _extensions/koyama2/   テンプレート本体（format: koyama2-beamer）
+    ├── _extensions/socsci2/   テンプレート本体（format: socsci2-beamer）
     └── docs/              ←   SlideRules.md・recipes.md
 ```
 
@@ -134,7 +134,7 @@ koyama-beamer/
 
 ## 管理者向け：テンプレートを直すとき
 
-1. 直す版のフォルダで、`_extensions/`（v1 は `koyama/`、v2 は `koyama2/`）を直す。ルールが変わるなら、その版の `docs/` も
+1. 直す版のフォルダで、`_extensions/`（v1 は `socsci/`、v2 は `socsci2/`）を直す。ルールが変わるなら、その版の `docs/` も
 2. その版のフォルダで `quarto render template.qmd -o template_ver2.pdf`（ver1 は `-o template_ver1.pdf`）を打ち、
    見本が崩れていないことを確認する（`-o` を付けないと `template.pdf` ができる。これは Git の管理外）。
    見た目が変わったら、README の画像も作り直す（`pdftoppm -png -r 110 -f 3 -l 3 -singlefile ver2/template_ver2.pdf docs/images/v2-slide`）

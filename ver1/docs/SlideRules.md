@@ -1,10 +1,10 @@
 # 発表スライド作成ルール v1（Quarto → Beamer、4:3）
 
-> v1（`koyama-beamer`、4:3）のルール。v2（16:9）のルールは [../../ver2/docs/SlideRules.md](../../ver2/docs/SlideRules.md)。
+> v1（`socsci-beamer`、4:3）のルール。v2（16:9）のルールは [../../ver2/docs/SlideRules.md](../../ver2/docs/SlideRules.md)。
 >
-> このテンプレート（`koyama-beamer`）でスライドを作るときのデザインのルール。
+> このテンプレート（`socsci-beamer`）でスライドを作るときのデザインのルール。
 > 出力は **Quarto → Beamer PDF**（lualatex / metropolis + miniframes / Noto Sans + Noto Sans JP、4:3）。
-> 各ルールの実装（色・部品の定義）は `_extensions/koyama/beamer-preamble.tex`、使い方の実例は `template.qmd`。
+> 各ルールの実装（色・部品の定義）は `_extensions/socsci/beamer-preamble.tex`、使い方の実例は `template.qmd`。
 
 ---
 
@@ -195,7 +195,7 @@
   - 文献リストの文字は小さくして（7pt・行送り 8.4pt）、1枚になるべく多く載せる（2行の文献で1枚に約8本）。
     リストは発表中に読ませるものではないため。
   - さらに小さく・大きくしたいときは、そのデッキの `deck-preamble.tex` で
-    `\newcommand{\koyamaBibSize}{\fontsize{6}{7.2}\selectfont}` のように指定する。
+    `\newcommand{\socsciBibSize}{\fontsize{6}{7.2}\selectfont}` のように指定する。
   - 本文中：`\textcite{key}` →「Author (Year)」、`\parencite{key}` →「(Author, Year)」。
   - `.bib` の題名の固有名詞は `{}` で囲む（APA は題名を小文字化するため。例：`{New Jersey}`）。
 - 図表の出典は図表ラベル付近に簡潔に。

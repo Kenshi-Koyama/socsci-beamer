@@ -1,7 +1,7 @@
 # 応用レシピ（v2）
 
-v2（`koyama2-beamer`）で、テンプレートの既定から外れるよくある場面の書き方。v1 のものは [../../ver1/docs/recipes.md](../../ver1/docs/recipes.md)。
-いずれも**そのデッキだけ**の変更で、`_extensions/koyama2/` の中身は書き換えない
+v2（`socsci2-beamer`）で、テンプレートの既定から外れるよくある場面の書き方。v1 のものは [../../ver1/docs/recipes.md](../../ver1/docs/recipes.md)。
+いずれも**そのデッキだけ**の変更で、`_extensions/socsci2/` の中身は書き換えない
 （書き換えると、テンプレートを更新したときに上書きされて消える）。
 
 ---
@@ -30,7 +30,7 @@ bib-file: ../paper/refs.bib
 
 ```yaml
 format:
-  koyama2-beamer:
+  socsci2-beamer:
     include-in-header: deck-preamble.tex
 ```
 
@@ -63,10 +63,10 @@ author:
 YAML で書けない形（上付きの記号で所属を対応させるなど）にしたいときは、`deck-preamble.tex` で直接定義する。
 
 ```latex
-% deck-preamble.tex：\koyamaAuthor{名前}{所属}{発表者なら 1}
+% deck-preamble.tex：\socsciAuthor{名前}{所属}{発表者なら 1}
 \AtBeginDocument{%
-  \def\koyamaAuthorCount{2}%
-  \def\koyamaAuthors{\koyamaAuthor{発表者A\textsuperscript{1}}{X大学}{1}\koyamaAuthor{共著者B\textsuperscript{2}}{Y大学}{0}}%
+  \def\socsciAuthorCount{2}%
+  \def\socsciAuthors{\socsciAuthor{発表者A\textsuperscript{1}}{X大学}{1}\socsciAuthor{共著者B\textsuperscript{2}}{Y大学}{0}}%
 }
 ```
 
@@ -108,7 +108,7 @@ palette:
 既定は 7pt（行送り 8.4pt）。`deck-preamble.tex` に書く：
 
 ```latex
-\newcommand{\koyamaBibSize}{\fontsize{6}{7.2}\selectfont}
+\newcommand{\socsciBibSize}{\fontsize{6}{7.2}\selectfont}
 ```
 
 ## 9. 付録（Appendix）
@@ -165,7 +165,7 @@ References の下に `\appendix` を書き、そのあとを `#` のセクショ
 
 - どちらも TikZ の overlay で右下に置くので、本文の配置は動かない。スライドの最後に書く。
 - 本体の1枚から付録の何枚へでもリンクできる（`\applink` を並べる）。付録の1枚から戻れるのは本体の1枚。
-- 英語の発表では、デッキのプリアンブル（3.）に `\newcommand{\koyamaBackLinkName}{Back}` を書くと、
+- 英語の発表では、デッキのプリアンブル（3.）に `\newcommand{\socsciBackLinkName}{Back}` を書くと、
   「本体に戻る」の語が変わる。
 - 前の書き方（本文の中に `\hyperlink{ラベル}{\beamerbutton{…}}`、飛び先に `\hypertarget{ラベル}{}`）もそのまま使える。
 
@@ -190,7 +190,7 @@ date: 2026-09-05                       # 「2026.9.5」と出る（date-format �
 ```bash
 cd <研究フォルダ>/slides
 mkdir 261023_jhea && cd 261023_jhea                       # 空のフォルダを作って入る
-quarto use template <koyama-beamer のパス>/ver2 --no-prompt
+quarto use template <socsci-beamer のパス>/ver2 --no-prompt
 mv 261023_jhea.qmd index.qmd                              # 研究フォルダの決まりの名前に
 rm ref.bib                                                # 文献は共有の slides/references.bib を使う
 ```
@@ -202,9 +202,9 @@ bib-file: ../references.bib
 date-format: "YYYY.M.D"   # 見本に最初から入っている。slides/_quarto.yml の date-format より優先される
 ```
 
-- 拡張機能は発表のフォルダ（`slides/261023_jhea/_extensions/koyama2/`）に入る。
+- 拡張機能は発表のフォルダ（`slides/261023_jhea/_extensions/socsci2/`）に入る。
   発表を「凍結したスナップショット」として扱う方針に合う（テンプレートを更新しても、過去の発表は作ったときの版のまま）。
-  全部の発表で共有したいときは、`slides/` で `quarto add <koyama-beamer のパス>/ver2` を打てば `slides/_extensions/koyama2/` に入り、それでも動く
+  全部の発表で共有したいときは、`slides/` で `quarto add <socsci-beamer のパス>/ver2` を打てば `slides/_extensions/socsci2/` に入り、それでも動く
 - `slides/_quarto.yml` に `author:` があっても、発表の YAML に `author:` を書けば上書きされる
 - テンプレートは `keep-tex: true` なので `index.tex` が残る。研究フォルダの `.gitignore` に `slides/**/*.tex` を足す
   （PDF と `*_files/` は、ふつうその研究フォルダの `.gitignore` で無視されている）

@@ -1,4 +1,4 @@
--- koyama.lua
+-- socsci.lua
 -- YAML の切り替えオプションを読み、設定マクロ → beamer-preamble.tex の順でヘッダに入れる。
 -- （順番を固定するため、プリアンブルは _extension.yml の include-in-header ではなくここで入れる）
 --
@@ -40,9 +40,9 @@ local function palette_config(meta)
   for name, value in pairs(meta.palette) do
     local hex = pandoc.utils.stringify(value):gsub("^#", ""):upper()
     if not palette_names[name] then
-      quarto.log.warning("koyama: palette の色名 '" .. name .. "' は使えない（無視した）")
+      quarto.log.warning("socsci: palette の色名 '" .. name .. "' は使えない（無視した）")
     elseif not hex:match("^%x%x%x%x%x%x$") then
-      quarto.log.warning("koyama: palette の " .. name .. " は 6桁の16進で書く（無視した）: " .. hex)
+      quarto.log.warning("socsci: palette の " .. name .. " は 6桁の16進で書く（無視した）: " .. hex)
     else
       table.insert(out, "\\definecolor{" .. name .. "}{HTML}{" .. hex .. "}")
       given[name] = true
@@ -62,11 +62,11 @@ function Meta(meta)
 
   local config = palette_config(meta)
   if not opt_bool(meta, "section-outline", true) then
-    table.insert(config, "\\def\\koyamaNoSectionOutline{}")
+    table.insert(config, "\\def\\socsciNoSectionOutline{}")
   end
   local bib = "ref.bib"
   if meta["bib-file"] ~= nil then bib = pandoc.utils.stringify(meta["bib-file"]) end
-  table.insert(config, "\\def\\koyamaBibFile{" .. bib .. "}")
+  table.insert(config, "\\def\\socsciBibFile{" .. bib .. "}")
 
   quarto.doc.include_text("in-header", table.concat(config, "\n"))
   quarto.doc.include_file("in-header", quarto.utils.resolve_path("beamer-preamble.tex"))
@@ -180,8 +180,8 @@ function BulletList(el)
   for _, item in ipairs(el.content) do
     if is_heading_item(item) then
       flush()
-      -- 太字の中身を \koyamaListHead{...} で包む（プリアンブルで定義。見出しの下の空きを詰める）
-      local head = pandoc.Inlines({ pandoc.RawInline("latex", "\\koyamaListHead{") })
+      -- 太字の中身を \socsciListHead{...} で包む（プリアンブルで定義。見出しの下の空きを詰める）
+      local head = pandoc.Inlines({ pandoc.RawInline("latex", "\\socsciListHead{") })
       head:extend(item[1].content[1].content)
       head:insert(pandoc.RawInline("latex", "}"))
       table.insert(out, pandoc.Plain(head))

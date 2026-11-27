@@ -38,7 +38,7 @@
 
 ## 1. 使い方を選ぶ
 
-テンプレートは <https://github.com/Kenshi-Koyama/koyama-beamer> で公開しています。GitHub のアカウントやログインは要りません。
+テンプレートは <https://github.com/Kenshi-Koyama/socsci-beamer> で公開しています。GitHub のアカウントやログインは要りません。
 手元への入れ方は3通りあります。どれでも、手順 2 のソフトとフォントは必要です。
 
 | 入れ方 | 向いている人 | 手順 |
@@ -121,12 +121,12 @@ GitHub から直接入れる人（手順 1 の C）は、3 と 4 を飛ばして
 Claude Code の入力欄に、次の2行を1行ずつ打ちます。
 
 ```text
-/plugin marketplace add Kenshi-Koyama/koyama-beamer
-/plugin install koyama-beamer@koyama-beamer
+/plugin marketplace add Kenshi-Koyama/socsci-beamer
+/plugin install socsci-beamer@socsci-beamer
 ```
 
 テンプレート一式とスキル（スライド作りの案内）が入ります。clone は要りません。
-使うときは、研究フォルダを開いて「〇〇学会の発表スライドを作りたい」のように頼みます（`/koyama-beamer:slides` でも呼び出せます）。
+使うときは、研究フォルダを開いて「〇〇学会の発表スライドを作りたい」のように頼みます（`/socsci-beamer:slides` でも呼び出せます）。
 版の選択、テンプレートの導入（手順 5）、作る順番、ビルドと PDF の確認まで、Claude Code が案内します。
 
 プラグインの取得には、手順 2.1 の Git を使います（GitHub のアカウントやログインは要りません）。
@@ -139,15 +139,15 @@ Claude Code の入力欄に、次の2行を1行ずつ打ちます。
 
 ```bash
 cd ~                                                        # ホームフォルダに移動
-git clone https://github.com/Kenshi-Koyama/koyama-beamer.git
+git clone https://github.com/Kenshi-Koyama/socsci-beamer.git
 ```
 
-- 終わると、ホームフォルダの中に `koyama-beamer` というフォルダができます。
+- 終わると、ホームフォルダの中に `socsci-beamer` というフォルダができます。
   このフォルダの場所（パス）を、この先何度も使います。
-  - Windows の例：`C:/Users/<名前>/koyama-beamer`
-  - macOS の例：`/Users/<名前>/koyama-beamer`
+  - Windows の例：`C:/Users/<名前>/socsci-beamer`
+  - macOS の例：`/Users/<名前>/socsci-beamer`
 
-ログインは要りません。SSH の鍵を GitHub に登録してある人は、`git clone git@github.com:Kenshi-Koyama/koyama-beamer.git` でもかまいません。
+ログインは要りません。SSH の鍵を GitHub に登録してある人は、`git clone git@github.com:Kenshi-Koyama/socsci-beamer.git` でもかまいません。
 
 ---
 
@@ -155,15 +155,15 @@ git clone https://github.com/Kenshi-Koyama/koyama-beamer.git
 
 テンプレートには2つの版があり、それぞれのフォルダ（`ver1`・`ver2`）に見本が入っています。
 どちらか一方で確かめれば十分です（ここでは v2）。
-3.1 のプラグインだけ入れた人は、Claude Code に「koyama-beamer の見本をビルドして確かめて」と頼めば、同じことをしてくれます。
+3.1 のプラグインだけ入れた人は、Claude Code に「socsci-beamer の見本をビルドして確かめて」と頼めば、同じことをしてくれます。
 
 ```bash
-cd ~/koyama-beamer/ver2
+cd ~/socsci-beamer/ver2
 quarto render template.qmd
 ```
 
 `template.pdf` ができ、開くと見本スライド（16:9）になっていれば準備完了です。
-v1 で確かめるときは `cd ~/koyama-beamer/ver1` にします（4:3 の見本）。
+v1 で確かめるときは `cd ~/socsci-beamer/ver1` にします（4:3 の見本）。
 
 - **初めてのビルドは時間がかかります**（数分）。足りない LaTeX の部品を自動でダウンロードするためです。2回目からは速くなります。
 - うまくいかないときは、下の「[困ったとき](#困ったとき)」を見てください。
@@ -191,15 +191,15 @@ v1 で確かめるときは `cd ~/koyama-beamer/ver1` にします（4:3 の見�
 cd <研究のフォルダ>
 mkdir -p report/slide
 cd report/slide
-quarto use template <koyama-beamer のパス>/ver2 --no-prompt
-# 例（Windows）: quarto use template C:/Users/<名前>/koyama-beamer/ver2 --no-prompt
-# v1 を使うとき : quarto use template C:/Users/<名前>/koyama-beamer/ver1 --no-prompt
+quarto use template <socsci-beamer のパス>/ver2 --no-prompt
+# 例（Windows）: quarto use template C:/Users/<名前>/socsci-beamer/ver2 --no-prompt
+# v1 を使うとき : quarto use template C:/Users/<名前>/socsci-beamer/ver1 --no-prompt
 ```
 
 **GitHub から直接（手順 1 の C。clone していない人）**は、パスの代わりに GitHub の場所を書きます。
 
 ```bash
-quarto use template Kenshi-Koyama/koyama-beamer/ver2 --no-prompt   # v1 は .../ver1
+quarto use template Kenshi-Koyama/socsci-beamer/ver2 --no-prompt   # v1 は .../ver1
 ```
 
 中に次の3つができます（`slide.qmd` の名前は、フォルダの名前に合わせて自動で付きます）。
@@ -208,10 +208,10 @@ quarto use template Kenshi-Koyama/koyama-beamer/ver2 --no-prompt   # v1 は .../
 report/slide/
 ├── slide.qmd            ← スライドの本体。ここを書き換える
 ├── ref.bib              ← 参考文献のリスト
-└── _extensions/koyama2/ ← テンプレート本体（書き換えない。v1 なら _extensions/koyama/）
+└── _extensions/socsci2/ ← テンプレート本体（書き換えない。v1 なら _extensions/socsci/）
 ```
 
-GitHub から直接入れたときは、テンプレート本体が `_extensions/Kenshi-Koyama/koyama2/` に入ります（使い方は同じ）。
+GitHub から直接入れたときは、テンプレート本体が `_extensions/Kenshi-Koyama/socsci2/` に入ります（使い方は同じ）。
 Claude Code のプラグイン（3.1）を入れた人は、Claude Code に頼めばこの手順を進めてくれます。
 
 ### 5.3 書き換えてビルドする
@@ -249,12 +249,12 @@ quarto render slide.qmd
 テンプレートが更新されたら（管理者から連絡します）、まず手元のコピーを最新にします。
 
 ```bash
-cd ~/koyama-beamer
+cd ~/socsci-beamer
 git pull
 ```
 
-プラグイン（3.1）で入れた人は、Claude Code で `/plugin marketplace update koyama-beamer` を打ちます
-（`/plugin` の **Marketplaces** で koyama-beamer を選び **Enable auto-update** にしておくと、自動で届きます）。
+プラグイン（3.1）で入れた人は、Claude Code で `/plugin marketplace update socsci-beamer` を打ちます
+（`/plugin` の **Marketplaces** で socsci-beamer を選び **Enable auto-update** にしておくと、自動で届きます）。
 
 これで、**これから作るスライド**は新しい版になります。
 
@@ -262,11 +262,11 @@ git pull
 
 ```bash
 cd <研究のフォルダ>/report/slide
-quarto add <koyama-beamer のパス>/ver2    # v1 のスライドなら /ver1
-# GitHub から直接入れたスライドなら: quarto add Kenshi-Koyama/koyama-beamer/ver2
+quarto add <socsci-beamer のパス>/ver2    # v1 のスライドなら /ver1
+# GitHub から直接入れたスライドなら: quarto add Kenshi-Koyama/socsci-beamer/ver2
 ```
 
-そのスライドを作ったときと同じ版（`koyama2` なら v2、`koyama` なら v1）を指定します。
+そのスライドを作ったときと同じ版（`socsci2` なら v2、`socsci` なら v1）を指定します。
 
 「`[Update] 1.0.0 -> 1.1.0`」のように表示されます。続けてよいか聞かれたら `y` で進めると入れ替わります。
 
@@ -282,7 +282,7 @@ quarto add <koyama-beamer のパス>/ver2    # v1 のスライドなら /ver1
 | 症状 | 原因と対処 |
 |---|---|
 | `git` や `quarto` が「見つからない」と言われる | ソフトを入れたあと、ターミナルを開き直していない。閉じて開き直す |
-| `git clone` や `quarto use template` で `Repository not found`・`404` | URL の綴り（`Kenshi-Koyama/koyama-beamer`）を確かめる |
+| `git clone` や `quarto use template` で `Repository not found`・`404` | URL の綴り（`Kenshi-Koyama/socsci-beamer`）を確かめる |
 | `git clone` で `Permission denied (publickey)` | SSH の URL を使ったが鍵が未登録。手順 3.2 の `https://` の URL を使う |
 | `/plugin marketplace add` が SSH のところで失敗する | SSH の鍵が無い・使えない。SSH を試さず https を使うよう設定する：Windows はターミナルで `setx CLAUDE_CODE_PLUGIN_PREFER_HTTPS 1`、macOS は `~/.zshrc` に `export CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` を書き、VS Code を開き直す |
 | `quarto check` で LaTeX が見つからない | `quarto install tinytex` をもう一度打ち、ターミナルを開き直す |

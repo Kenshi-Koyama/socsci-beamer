@@ -1,7 +1,28 @@
 # 変更履歴
 
-版は、v1 が `ver1/_extensions/koyama/_extension.yml`、v2 が `ver2/_extensions/koyama2/_extension.yml` の `version`。
-v1 と v2 は別の拡張機能（`koyama-beamer` / `koyama2-beamer`）なので、版の番号もそれぞれで進む。
+版は、v1 が `ver1/_extensions/socsci/_extension.yml`、v2 が `ver2/_extensions/socsci2/_extension.yml` の `version`。
+v1 と v2 は別の拡張機能（`socsci-beamer` / `socsci2-beamer`）なので、版の番号もそれぞれで進む。
+2026-11-27 までの名前は `koyama-beamer` / `koyama2-beamer`（下の記録は、当時の名前のまま）。
+
+## v1 1.2.0・v2 2.2.0（2026-11-27）：名前を socsci-beamer に
+
+テンプレートの名前を `koyama-beamer` から `socsci-beamer`（Beamer for Social Science）に変えた。見た目と命令の働きは変わらない。
+
+| | 前 | 後 |
+| --- | --- | --- |
+| リポジトリ | `Kenshi-Koyama/koyama-beamer` | `Kenshi-Koyama/socsci-beamer` |
+| format（v1 / v2） | `koyama-beamer` / `koyama2-beamer` | `socsci-beamer` / `socsci2-beamer` |
+| 拡張機能のフォルダ | `_extensions/koyama/`・`_extensions/koyama2/` | `_extensions/socsci/`・`_extensions/socsci2/` |
+| プラグイン・スキル | `koyama-beamer`・`/koyama-beamer:slides` | `socsci-beamer`・`/socsci-beamer:slides` |
+| LaTeX の命令 | `\koyamaBibSize`・`\koyamaVenue` など | `\socsciBibSize`・`\socsciVenue` など（`koyama` → `socsci`） |
+
+- **過去のスライドはそのまま動く**（テンプレートは各スライドのフォルダに複製されていて、`_extensions/koyama2/` などが残っている）
+- 作りかけのスライドに新しい版を入れるとき：`quarto add <socsci-beamer のパス>/ver2` で `_extensions/socsci2/` が入る。
+  YAML の `format:` を `socsci2-beamer`（v1 は `socsci-beamer`）に変え、デッキで `\koyama…` の命令を使っていれば `\socsci…` に直す。
+  古い `_extensions/koyama2/`（v1 は `koyama/`）は消してよい
+- プラグインで入れた人は入れ直す：`/plugin marketplace remove koyama-beamer` → `/plugin marketplace add Kenshi-Koyama/socsci-beamer`
+  → `/plugin install socsci-beamer@socsci-beamer`
+- GitHub の古い URL は、新しい URL に転送される
 
 ## v2 2.1.0（2026-11-26）
 

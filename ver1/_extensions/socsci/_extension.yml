@@ -1,6 +1,6 @@
-title: Koyama Beamer (Japanese)
+title: Beamer for Social Science (Japanese)
 author: Kenshi Koyama
-version: 1.1.0
+version: 1.2.0
 quarto-required: ">=1.4.0"
 contributes:
   formats:
@@ -11,4 +11,4 @@ contributes:
       keep-tex: true
       citeproc: false   # 引用は biblatex に一本化（pandoc の citeproc を無効化）
       filters:
-        - koyama.lua
+        - socsci.lua

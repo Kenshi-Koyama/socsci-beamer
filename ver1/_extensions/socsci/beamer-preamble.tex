@@ -1,9 +1,9 @@
 %==================================================================
 %  Quarto -> Beamer 用プリアンブル（docs/SlideRules.md 準拠）
-%  koyama.lua がこのファイルをヘッダに入れる。その直前に、YAML の
+%  socsci.lua がこのファイルをヘッダに入れる。その直前に、YAML の
 %  切り替えオプションから作った設定マクロが入る:
-%    \koyamaNoSectionOutline … section-outline: false のとき定義される
-%    \koyamaBibFile          … 文献ファイル（bib-file:、既定 ref.bib）
+%    \socsciNoSectionOutline … section-outline: false のとき定義される
+%    \socsciBibFile          … 文献ファイル（bib-file:、既定 ref.bib）
 %  テーマの起動（\usetheme）は Quarto(YAML) 側ではなく、ここで完全に制御する。
 %==================================================================
 
@@ -109,7 +109,7 @@
 % \hypersetup の linkcolor（=textmain）の方が section in toc の色設定より
 % 優先されてしまい、何もしないと常に黒字になる。ここでローカルに
 % linkcolor を上書きして、狙い通り現在セクションが primary になるようにする。
-\ifdefined\koyamaNoSectionOutline
+\ifdefined\socsciNoSectionOutline
   \AtBeginSection[]{}
 \else
   \AtBeginSection[]{%
@@ -192,9 +192,9 @@
   before skip=4pt, after skip=4pt, fontupper=\small
 }
 
-% (2c) 箇条書きの太字の見出し（● なし・左端）。koyama.lua が `- **見出し**`（子の箇条書きつき）を
+% (2c) 箇条書きの太字の見出し（● なし・左端）。socsci.lua が `- **見出し**`（子の箇条書きつき）を
 %      これに置き換える。見出しの直下の段落の空きだけ詰め、子の箇条書きとまとまって見えるようにする。
-\newcommand{\koyamaListHead}[1]{\par\textbf{#1}\par\nobreak\vspace{-\parskip}}
+\newcommand{\socsciListHead}[1]{\par\textbf{#1}\par\nobreak\vspace{-\parskip}}
 
 % (3) Table / Figure ラベル（黒の太字）
 \newcommand{\tlabel}[1]{\textbf{#1}}
@@ -229,8 +229,8 @@
 \usepackage{csquotes}
 \usepackage[style=apa, backend=biber]{biblatex}
 \DeclareLanguageMapping{english}{english-apa}
-\providecommand{\koyamaBibFile}{ref.bib}
-\addbibresource{\koyamaBibFile}
+\providecommand{\socsciBibFile}{ref.bib}
+\addbibresource{\socsciBibFile}
 \AtEveryBibitem{
   \clearfield{doi}\clearfield{url}\clearfield{isbn}\clearfield{issn}
   \clearfield{note}\clearfield{month}\clearfield{issue}\clearfield{number}
@@ -240,13 +240,13 @@
 % 文字は小さく・行間を詰めて、1枚になるべく多く載せる。
 % （biblatex は \bibfont を、metropolis は文献の各部分の文字を \normalsize に固定するので、
 %   スライド側で \scriptsize と書いても効かない。両方ここで変える）
-%   文字の大きさは \koyamaBibSize（7pt・行送り 8.4pt）。デッキ側で先に \newcommand すれば変えられる。
-\providecommand{\koyamaBibSize}{\fontsize{7}{8.4}\selectfont}
-\renewcommand*{\bibfont}{\koyamaBibSize}
-\setbeamerfont{bibliography entry author}{size=\koyamaBibSize}
-\setbeamerfont{bibliography entry title}{size=\koyamaBibSize, series=\mdseries}
-\setbeamerfont{bibliography entry location}{size=\koyamaBibSize}
-\setbeamerfont{bibliography entry note}{size=\koyamaBibSize}
+%   文字の大きさは \socsciBibSize（7pt・行送り 8.4pt）。デッキ側で先に \newcommand すれば変えられる。
+\providecommand{\socsciBibSize}{\fontsize{7}{8.4}\selectfont}
+\renewcommand*{\bibfont}{\socsciBibSize}
+\setbeamerfont{bibliography entry author}{size=\socsciBibSize}
+\setbeamerfont{bibliography entry title}{size=\socsciBibSize, series=\mdseries}
+\setbeamerfont{bibliography entry location}{size=\socsciBibSize}
+\setbeamerfont{bibliography entry note}{size=\socsciBibSize}
 \setlength{\bibitemsep}{1pt}
 \setlength{\bibhang}{1.5em}
 \setbeamertemplate{bibliography item}{}

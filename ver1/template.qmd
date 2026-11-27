@@ -11,7 +11,7 @@ date: today
 #   primary: "1F4E79"
 # output-file: Name_slides.pdf
 format:
-  koyama-beamer: default
+  socsci-beamer: default
 ---
 
 # Introduction

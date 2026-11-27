@@ -1,9 +1,9 @@
 # 応用レシピ（v1）
 
-v1（`koyama-beamer`、4:3）の応用。v2 のものは [../../ver2/docs/recipes.md](../../ver2/docs/recipes.md)。
+v1（`socsci-beamer`、4:3）の応用。v2 のものは [../../ver2/docs/recipes.md](../../ver2/docs/recipes.md)。
 
 テンプレートの既定から外れる、よくある場面の書き方。いずれも**そのデッキだけ**の変更で、
-`_extensions/koyama/` の中身は書き換えない（書き換えると、テンプレートを更新したときに上書きされて消える）。
+`_extensions/socsci/` の中身は書き換えない（書き換えると、テンプレートを更新したときに上書きされて消える）。
 
 ---
 
@@ -30,7 +30,7 @@ bib-file: ../paper/refs.bib
 
 ```yaml
 format:
-  koyama-beamer:
+  socsci-beamer:
     include-in-header: deck-preamble.tex
 ```
 
@@ -60,7 +60,7 @@ YAML 側は空にして、`deck-preamble.tex` で直接定義する。
 ```yaml
 author: []
 format:
-  koyama-beamer:
+  socsci-beamer:
     include-in-header: deck-preamble.tex
 ```
 
@@ -114,7 +114,7 @@ palette:
 既定は 7pt（行送り 8.4pt）。変えたいときは `deck-preamble.tex` に書く：
 
 ```latex
-\newcommand{\koyamaBibSize}{\fontsize{6}{7.2}\selectfont}
+\newcommand{\socsciBibSize}{\fontsize{6}{7.2}\selectfont}
 ```
 
 ## 9. 研究フォルダの `slides/` に入れる（発表ごとのフォルダ・共有の文献）
@@ -125,7 +125,7 @@ palette:
 ```bash
 cd <研究フォルダ>/slides
 mkdir 261023_jhea && cd 261023_jhea                       # 空のフォルダを作って入る
-quarto use template <koyama-beamer のパス>/ver1 --no-prompt
+quarto use template <socsci-beamer のパス>/ver1 --no-prompt
 mv 261023_jhea.qmd index.qmd                              # 研究フォルダの決まりの名前に
 rm ref.bib                                                # 文献は共有の slides/references.bib を使う
 ```
@@ -137,9 +137,9 @@ bib-file: ../references.bib
 date-format: "YYYY-MM-DD"  # slides/_quarto.yml の date-format（long など）を使わず、見本と同じ形にしたいとき
 ```
 
-- 拡張機能は発表のフォルダ（`slides/261023_jhea/_extensions/koyama/`）に入る。
+- 拡張機能は発表のフォルダ（`slides/261023_jhea/_extensions/socsci/`）に入る。
   発表を「凍結したスナップショット」として扱う方針に合う（テンプレートを更新しても、過去の発表は作ったときの版のまま）。
-  全部の発表で共有したいときは、`slides/` で `quarto add <koyama-beamer のパス>/ver1` を打てば `slides/_extensions/koyama/` に入り、それでも動く
+  全部の発表で共有したいときは、`slides/` で `quarto add <socsci-beamer のパス>/ver1` を打てば `slides/_extensions/socsci/` に入り、それでも動く
 - `slides/_quarto.yml` に `author:` があっても、発表の YAML に `author:` を書けば上書きされる
 - テンプレートは `keep-tex: true` なので `index.tex` が残る。研究フォルダの `.gitignore` に `slides/**/*.tex` を足す
   （PDF と `*_files/` は、ふつうその研究フォルダの `.gitignore` で無視されている）

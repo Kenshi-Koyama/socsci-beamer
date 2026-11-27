@@ -1,11 +1,11 @@
 ---
 name: slides
-description: 研究発表のスライド（学会・研究会・ゼミ）を Quarto + Beamer の日本語テンプレート koyama-beamer（ver2 16:9 / ver1 4:3）で作る・直す。版の選択、研究フォルダへの導入、作る順番（大枠から試作までの6段階）、デザインのルール、PDF の確認までを案内する。
-when_to_use: 「発表スライドを作りたい」「学会のスライド」「ゼミの発表資料」「この論文をスライドにしたい」「Beamer のスライド」「slide.qmd / index.qmd を直したい」など、研究発表のスライドを作る・直す・ビルドするとき。Use when the user wants to create, edit, or build a research presentation / slide deck (Quarto, Beamer, PDF), or mentions koyama-beamer.
+description: 研究発表のスライド（学会・研究会・ゼミ）を Quarto + Beamer の日本語テンプレート socsci-beamer（ver2 16:9 / ver1 4:3）で作る・直す。版の選択、研究フォルダへの導入、作る順番（大枠から試作までの6段階）、デザインのルール、PDF の確認までを案内する。
+when_to_use: 「発表スライドを作りたい」「学会のスライド」「ゼミの発表資料」「この論文をスライドにしたい」「Beamer のスライド」「slide.qmd / index.qmd を直したい」など、研究発表のスライドを作る・直す・ビルドするとき。Use when the user wants to create, edit, or build a research presentation / slide deck (Quarto, Beamer, PDF), or mentions socsci-beamer.
 argument-hint: "[発表の内容や会場など、分かっていること]"
 ---
 
-# 研究発表のスライドを作る（koyama-beamer）
+# 研究発表のスライドを作る（socsci-beamer）
 
 テンプレートと文書は、このプラグインのフォルダ `${CLAUDE_PLUGIN_ROOT}` にある。
 

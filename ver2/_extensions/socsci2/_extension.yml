@@ -1,6 +1,6 @@
-title: Koyama Beamer v2 (Japanese)
+title: Beamer for Social Science v2 (Japanese)
 author: Kenshi Koyama
-version: 2.1.0
+version: 2.2.0
 quarto-required: ">=1.4.0"
 contributes:
   formats:
@@ -12,4 +12,4 @@ contributes:
       citeproc: false   # 引用は biblatex に一本化（pandoc の citeproc を無効化）
       date-format: "YYYY.M.D"
       filters:
-        - koyama2.lua
+        - socsci2.lua

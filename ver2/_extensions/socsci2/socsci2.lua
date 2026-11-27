@@ -1,4 +1,4 @@
--- koyama2.lua（v2。v1 の koyama.lua から複製）
+-- socsci2.lua（v2。v1 の socsci.lua から複製）
 -- YAML の切り替えオプションを読み、設定マクロ → beamer-preamble.tex の順でヘッダに入れる。
 -- （順番を固定するため、プリアンブルは _extension.yml の include-in-header ではなくここで入れる）
 --
@@ -21,7 +21,7 @@
 --   （見出しの下に、1段目の箇条書きとして並ぶ）。2つ目以降の見出しの前には空きを入れる。
 --   項目が矢印（→ ⇒ / $\to$ $\Rightarrow$ など）で始まるときは、● の代わりにその矢印を記号の位置に置く。
 --   ::: defbox … ::: は \begin{defbox} … \end{defbox} にする（中は Markdown で書ける）。
---   \printbibliography のあるスライドは、タイトルの左の四角に番号を書かない（\koyamaNoSectionNumber）。
+--   \printbibliography のあるスライドは、タイトルの左の四角に番号を書かない（\socsciNoSectionNumber）。
 
 local palette_names = {
   textmain = true, textmuted = true, textlight = true, textfaint = true,
@@ -48,9 +48,9 @@ local function palette_config(meta)
   for name, value in pairs(meta.palette) do
     local hex = pandoc.utils.stringify(value):gsub("^#", ""):upper()
     if not palette_names[name] then
-      quarto.log.warning("koyama2: palette の色名 '" .. name .. "' は使えない（無視した）")
+      quarto.log.warning("socsci2: palette の色名 '" .. name .. "' は使えない（無視した）")
     elseif not hex:match("^%x%x%x%x%x%x$") then
-      quarto.log.warning("koyama2: palette の " .. name .. " は 6桁の16進で書く（無視した）: " .. hex)
+      quarto.log.warning("socsci2: palette の " .. name .. " は 6桁の16進で書く（無視した）: " .. hex)
     else
       table.insert(out, "\\definecolor{" .. name .. "}{HTML}{" .. hex .. "}")
       given[name] = true
@@ -105,11 +105,11 @@ local function authors_config(meta)
        and pandoc.utils.stringify(a.metadata.presenter) == "true" then
       presenter = "1"
     end
-    table.insert(items, "\\koyamaAuthor{" .. name .. "}{" .. table.concat(affs, ", ") .. "}{" .. presenter .. "}")
+    table.insert(items, "\\socsciAuthor{" .. name .. "}{" .. table.concat(affs, ", ") .. "}{" .. presenter .. "}")
   end
   return {
-    "\\def\\koyamaAuthorCount{" .. #items .. "}",
-    "\\def\\koyamaAuthors{" .. table.concat(items, "%\n  ") .. "}",
+    "\\def\\socsciAuthorCount{" .. #items .. "}",
+    "\\def\\socsciAuthors{" .. table.concat(items, "%\n  ") .. "}",
   }
 end
 
@@ -118,13 +118,13 @@ function Meta(meta)
 
   local config = palette_config(meta)
   if not opt_bool(meta, "section-outline", true) then
-    table.insert(config, "\\def\\koyamaNoSectionOutline{}")
+    table.insert(config, "\\def\\socsciNoSectionOutline{}")
   end
   local bib = "ref.bib"
   if meta["bib-file"] ~= nil then bib = pandoc.utils.stringify(meta["bib-file"]) end
-  table.insert(config, "\\def\\koyamaBibFile{" .. bib .. "}")
-  if meta.event ~= nil then table.insert(config, "\\def\\koyamaEvent{" .. to_latex(meta.event) .. "}") end
-  if meta.venue ~= nil then table.insert(config, "\\def\\koyamaVenue{" .. to_latex(meta.venue) .. "}") end
+  table.insert(config, "\\def\\socsciBibFile{" .. bib .. "}")
+  if meta.event ~= nil then table.insert(config, "\\def\\socsciEvent{" .. to_latex(meta.event) .. "}") end
+  if meta.venue ~= nil then table.insert(config, "\\def\\socsciVenue{" .. to_latex(meta.venue) .. "}") end
   for _, line in ipairs(authors_config(meta)) do table.insert(config, line) end
 
   quarto.doc.include_text("in-header", table.concat(config, "\n"))
@@ -239,9 +239,9 @@ function BulletList(el)
     if is_heading_item(item) then
       flush()
       -- 2つ目以降の見出しの前には空きを入れる（まとまりを区切る）
-      if #out > 0 then table.insert(out, pandoc.RawBlock("latex", "\\koyamaListGap")) end
-      -- 太字の中身を \koyamaListHead{...} で包む（プリアンブルで定義。見出しの下の空きを詰める）
-      local head = pandoc.Inlines({ pandoc.RawInline("latex", "\\koyamaListHead{") })
+      if #out > 0 then table.insert(out, pandoc.RawBlock("latex", "\\socsciListGap")) end
+      -- 太字の中身を \socsciListHead{...} で包む（プリアンブルで定義。見出しの下の空きを詰める）
+      local head = pandoc.Inlines({ pandoc.RawInline("latex", "\\socsciListHead{") })
       head:extend(item[1].content[1].content)
       head:insert(pandoc.RawInline("latex", "}"))
       table.insert(out, pandoc.Plain(head))
@@ -286,7 +286,7 @@ function Pandoc(doc)
     if b.t == "Header" and b.level <= 2 then
       slide = (b.level == 2) and b or nil
     elseif slide ~= nil and has_bibliography(b) then
-      slide.content:insert(1, pandoc.RawInline("latex", "\\koyamaNoSectionNumber{}"))
+      slide.content:insert(1, pandoc.RawInline("latex", "\\socsciNoSectionNumber{}"))
       slide = nil
     end
   end
