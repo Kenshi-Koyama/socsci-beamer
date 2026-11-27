@@ -136,8 +136,38 @@ References の下に `\appendix` を書き、そのあとを `#` のセクショ
 - `\appendix` のあとのセクションは、四角の番号が `A1, A2 …` になり、目次には載らない。
 - 付録に入るのは `\appendix` の**次のセクションの始まり**から（References のページ番号が 0 にならないように）。
   `\appendix` のあとを `#` で始めないと、付録として扱われない。
-- 本編から付録へ飛ぶボタン：本編側に `\hyperlink{appendixstats}{\beamerbutton{記述統計へ $\rightarrow$}}`、
-  付録側のスライドに `\hypertarget{appendixstats}{}`。
+- ページ番号は付録でも本体から続けて数え、分母は本体の枚数のまま（本体が27枚なら、付録の1枚目は `28 / 27`）。
+
+### 本体と付録を行き来するリンク
+
+本体のスライドの右下に「▷記述統計 ▷別の対照群」、付録のスライドの右下に「◁ 本体に戻る」を置く。
+飛び先は、見出しのラベル `{label="…"}` で付ける（本体は `m-…`、付録は `app-…` とすると見分けやすい）。
+
+```markdown
+## 推定結果 {label="m-result"}
+
+…
+
+\applinks{\applink{app-stats}{記述統計}\applink{app-robust}{別の対照群}}
+
+…
+
+\appendix
+
+# 記述統計
+
+## 記述統計量 {label="app-stats"}
+
+…
+
+\backlink{m-result}
+```
+
+- どちらも TikZ の overlay で右下に置くので、本文の配置は動かない。スライドの最後に書く。
+- 本体の1枚から付録の何枚へでもリンクできる（`\applink` を並べる）。付録の1枚から戻れるのは本体の1枚。
+- 英語の発表では、デッキのプリアンブル（3.）に `\newcommand{\koyamaBackLinkName}{Back}` を書くと、
+  「本体に戻る」の語が変わる。
+- 前の書き方（本文の中に `\hyperlink{ラベル}{\beamerbutton{…}}`、飛び先に `\hypertarget{ラベル}{}`）もそのまま使える。
 
 ## 10. 表紙の学会名・会場・目次の短いタイトル
 

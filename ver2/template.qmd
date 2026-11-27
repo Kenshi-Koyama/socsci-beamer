@@ -116,7 +116,7 @@ format:
 
 # 結果
 
-## 推定結果：全体の人数が減少
+## 推定結果：全体の人数が減少 {label="m-result"}
 
 \tlabel{Table 1:} 推定結果（数値は例）
 
@@ -138,6 +138,8 @@ format:
 -   \textcolor{primary}{区分1}で大きく減少
 -   ほかの区分の推定値も負
     -   統計的には有意でない
+
+\applinks{\applink{app-stats}{記述統計}\applink{app-robust}{別の対照群}}
 
 ## 区分ごとの平均
 
@@ -164,8 +166,6 @@ $\Rightarrow$ 結論・含意を1行で
     -   含意1 \srcite{example2020}
     -   $\Rightarrow$ 含意2
 
-\hfill\hyperlink{appendixstats}{\beamerbutton{記述統計へ $\rightarrow$}}
-
 ## References {.allowframebreaks}
 
 \printbibliography[heading=none]
@@ -174,9 +174,7 @@ $\Rightarrow$ 結論・含意を1行で
 
 # 記述統計
 
-## 記述統計量
-
-\hypertarget{appendixstats}{}
+## 記述統計量 {label="app-stats"}
 
 \tlabel{Table A1:} 記述統計量（数値は例）
 
@@ -195,6 +193,8 @@ $\Rightarrow$ 結論・含意を1行で
 
 \slidenote{Note: \textbackslash appendix のあとのセクションは A1, A2 … になり、目次には載らない。}
 
+\backlink{m-result}
+
 ## 変数の定義
 
 -   **アウトカム**
@@ -205,7 +205,9 @@ $\Rightarrow$ 結論・含意を1行で
 
 # 頑健性の確認
 
-## 別の対照群での推定
+## 別の対照群での推定 {label="app-robust"}
 
 -   結果は本編と同じ方向
 -   $\to$ 対照群の選び方に左右されない
+
+\backlink{m-result}

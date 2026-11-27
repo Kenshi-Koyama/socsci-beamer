@@ -9,8 +9,8 @@
 %
 %  v2 のデザイン
 %    - 白地。帯やナビバーは無し。スライドのタイトルの左にセクション番号の四角（影つき）
-%    - 右上にセクション名（グレー）とページ番号。セクション名の下に、そのセクションの中での
-%      位置を ○● で示す
+%    - 右上にセクション名（グレー）とページ番号（n / 本体の枚数）。セクション名の下に、
+%      そのセクションの中での位置を ○● で示す
 %    - 文字は全部太字（Noto Sans / Noto Sans JP の Bold。\textbf は ExtraBold）
 %    - 表紙・目次・右上の表示は headline の中で、ページの左上を原点にして描く
 %==================================================================
@@ -187,17 +187,32 @@
     \fi\fi
   \fi}
 
-\def\koyama@pagenumfont{\fontsize{12}{14}\selectfont\bfseries}
+% ページ番号は、となりの右上のセクション名と同じ 9pt の太字
+\def\koyama@pagenumfont{\fontsize{9}{11}\selectfont\bfseries}
 \def\koyama@squarefont{\fontsize{10}{12}\selectfont\bfseries}
 
-% ページ番号（右上）
+% ページ番号（右上）：「n / 本体の枚数」（例：2 / 27）
+%   分母は appendixnumberbeamer の \inserttotalframenumber（\appendix の前までの枚数。表紙・目次・References を含む）。
+%   付録では同パッケージが番号を 0 から数え直すので、本体の最後の番号 \mainend を足して、
+%   本体から続く番号にする（例：30 / 27）。分母は付録でも本体の枚数のまま。
+%   位置：既定は上から 7.2mm を上下の中心に（目次・References）。右上にセクション名を出すスライドでは、
+%   \koyama@drawheader がセクション名とベースラインをそろえる位置に切り替える。
+\tikzset{koyama pagenumber/.style={anchor=east, at={(\paperwidth-5mm, -7.2mm)}}}
 \def\koyama@pagenumber{%
-  \node[anchor=east, inner sep=0pt, font=\koyama@pagenumfont, text=textlight]
-    (koyama@pn) at (\paperwidth-5mm, -7.2mm) {\insertframenumber};}
+  \node[koyama pagenumber, inner sep=0pt, font=\koyama@pagenumfont, text=textlight]
+    (koyama@pn)
+    {\ifkoyama@appendix\the\numexpr\c@framenumber+\mainend\relax\ /\ \mainend
+     \else\insertframenumber\ /\ \inserttotalframenumber\fi};}
 
 % 通常のスライドの右上：セクション名（グレー）＋ その下に ○●（セクション内の位置）＋ ページ番号
 \def\koyama@drawheader{%
   \begin{tikzpicture}[overlay]
+    % セクション名を出すスライドでは、ページ番号のベースラインをセクション名にそろえる。
+    % セクション名（和文）は上下の中心が上から 5.9mm。和文の箱は高さ 0.88zw・深さ 0.12zw なので、
+    % ベースラインは中心の 0.38zw 下（9pt で約 1.16mm）＝ 上から約 7.06mm
+    \ifkoyama@nosection\else\ifnum\c@section>0
+      \tikzset{koyama pagenumber/.style={anchor=base east, at={(\paperwidth-5mm, -7.06mm)}}}%
+    \fi\fi
     \koyama@pagenumber
     \ifkoyama@nosection\else\ifnum\c@section>0
       \path let \p1 = (koyama@pn.west) in
@@ -614,6 +629,26 @@
           align=center, text=textlight, font=\small]
       {図をここに配置\\[2pt] \ttfamily #2};
   \end{tikzpicture}}
+
+% (5) 付録へのリンク（スライドの右下。TikZ の overlay で置くので、本文の配置は動かない）
+%     飛び先は見出しのラベルで付ける：## タイトル {label="m-result"}（本体）/ {label="app-stats"}（付録）
+%     本体のスライド：\applinks{\applink{app-stats}{記述統計}\applink{app-robust}{頑健性}}
+%                     → 「▷記述統計 ▷頑健性」
+%     付録のスライド：\backlink{m-result} → 「◁ 本体に戻る」
+%     \providecommand なので、デッキで先に同じ名前の命令を定義していれば、そちらが使われる。
+%     「本体に戻る」の語は \koyamaBackLinkName を先に定義すれば変えられる。
+\providecommand{\koyamaBackLinkName}{本体に戻る}
+\providecommand{\koyamaCornerLink}[1]{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south east, inner sep=0pt, font=\scriptsize]
+      at ([xshift=-5mm, yshift=2.2mm]current page.south east) {#1};
+  \end{tikzpicture}}
+% リンクの間の空き：\applinks の中では、1つ目の \applink の前には入れず、2つ目から \quad を入れる
+\providecommand{\koyamaLinkSep}{}
+\providecommand{\applink}[2]{\koyamaLinkSep\hyperlink{#1}{\textcolor{primary}{$\triangleright$\,#2}}}
+\providecommand{\applinks}[1]{\koyamaCornerLink{\def\koyamaLinkSep{\def\koyamaLinkSep{\quad}}#1}}
+\providecommand{\backlink}[1]{%
+  \koyamaCornerLink{\hyperlink{#1}{\textcolor{primary}{$\triangleleft$\,\koyamaBackLinkName}}}}
 
 %========================
 %  参考文献（biblatex / APA + biber）
